@@ -55,7 +55,7 @@
   transform-origin: center;
   transform-style: preserve-3d;
   animation: awanMengambang 8s ease-in-out infinite;
-  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 10px 12px rgba(var(--warna-rgb-000000),0.55));
 }
 
 .awan-3d-kanan {

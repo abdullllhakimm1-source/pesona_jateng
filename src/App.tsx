@@ -252,7 +252,7 @@ export default function App() {
     <>
       {showLanding && <LandingScreen onStart={() => setShowLanding(false)} />}
 
-      <div className="min-h-screen bg-gradient-to-b from-[#F6ECDC] via-[#F1E3CD] to-[#EBDABF] text-[#24160E] font-sans relative isolate selection:bg-[#82502B] selection:text-white">
+      <div className="min-h-screen bg-gradient-to-b from-[color:var(--warna-f6ecdc)] via-[color:var(--warna-f1e3cd)] to-[color:var(--warna-ebdabf)] text-[color:var(--warna-24160e)] font-sans relative isolate selection:bg-[color:var(--warna-82502b)] selection:text-[color:var(--warna-ffffff)]">
         <BatikPatternBackground variant="kawung" className="absolute inset-0 z-0 opacity-35 [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)]" />
         <div className="relative z-10">
           <div className="relative z-40"><BatikBorderStrip /></div>

@@ -49,13 +49,13 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
     >
       {/* Latar menu memudar saat situs utama muncul. */}
       <div
-        className="absolute inset-0 bg-[#050201] bg-cover bg-center transition-opacity ease-in"
+        className="absolute inset-0 bg-[color:var(--warna-050201)] bg-cover bg-center transition-opacity ease-in"
         style={{
           opacity: opening ? 0 : 1,
           transitionDuration: `${OPEN_DURATION - 700}ms`,
           transitionDelay: opening ? '600ms' : '0ms',
           backgroundImage:
-            'linear-gradient(rgba(8,4,2,0.12), rgba(8,4,2,0.12)), url("/javanese-golden-cloud-menu-background.png")',
+            'linear-gradient(rgba(var(--warna-rgb-080402),0.12), rgba(var(--warna-rgb-080402),0.12)), url("/javanese-golden-cloud-menu-background.png")',
         }}
       />
 
@@ -67,13 +67,13 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
       >
         <defs>
           <linearGradient id="awanEmas" x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="#C98E4B" />
-            <stop offset="0.5" stopColor="#75401F" />
-            <stop offset="1" stopColor="#32190E" />
+            <stop stopColor="var(--warna-c98e4b)" />
+            <stop offset="0.5" stopColor="var(--warna-75401f)" />
+            <stop offset="1" stopColor="var(--warna-32190e)" />
           </linearGradient>
           <linearGradient id="awanKilau" x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="#F4CC83" stopOpacity="0.82" />
-            <stop offset="1" stopColor="#C98E4B" stopOpacity="0" />
+            <stop stopColor="var(--warna-f4cc83)" stopOpacity="0.82" />
+            <stop offset="1" stopColor="var(--warna-c98e4b)" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[
@@ -87,14 +87,14 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
               <path
                 d="M18 87 C5 81 8 64 22 60 C10 48 18 34 33 35 C27 20 43 12 57 20 C62 5 80 5 89 17 C101 3 121 6 127 22 C144 11 162 18 162 35 C181 28 195 43 189 57 C207 58 214 75 202 86 C191 97 174 93 162 96 H36 C27 96 20 93 18 87 Z"
                 transform="translate(0 8)"
-                fill="#170B06"
-                stroke="#281209"
+                fill="var(--warna-170b06)"
+                stroke="var(--warna-281209)"
                 strokeWidth="3"
               />
               <path
                 d="M18 87 C5 81 8 64 22 60 C10 48 18 34 33 35 C27 20 43 12 57 20 C62 5 80 5 89 17 C101 3 121 6 127 22 C144 11 162 18 162 35 C181 28 195 43 189 57 C207 58 214 75 202 86 C191 97 174 93 162 96 H36 C27 96 20 93 18 87 Z"
                 fill="url(#awanEmas)"
-                stroke="#D39A55"
+                stroke="var(--warna-d39a55)"
                 strokeWidth="3"
               />
               <path
@@ -107,7 +107,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
               <path
                 d="M37 73 C49 57 66 64 61 74 C57 82 47 78 51 70 M83 80 C67 69 75 48 90 53 C102 57 97 71 87 67 M132 75 C121 65 126 51 138 51 C149 52 151 64 143 68"
                 fill="none"
-                stroke="#F1C982"
+                stroke="var(--warna-f1c982)"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 opacity="0.68"
@@ -124,12 +124,12 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
           transform: 'translate(-50%, -50%)',
           opacity: ready ? 1 : 0,
           background:
-            'radial-gradient(circle, rgba(223,180,123,0.22) 0%, rgba(223,180,123,0) 65%)',
+            'radial-gradient(circle, rgba(var(--warna-rgb-dfb47b),0.22) 0%, rgba(var(--warna-rgb-dfb47b),0) 65%)',
         }}
       />
 
       <div
-        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050201]/40 to-transparent pointer-events-none transition-opacity duration-700"
+        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[color:rgba(var(--warna-rgb-050201),0.4)] to-transparent pointer-events-none transition-opacity duration-700"
         style={{ opacity: opening ? 0 : 1 }}
       />
 
@@ -145,33 +145,33 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
       >
         <div className="flex flex-col items-center text-center max-w-xl -mt-6 md:-mt-10">
           <div className="mb-5 flex items-center gap-4">
-            <div className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[#C98E4B]/70" />
-            <span className="text-[#DFB47B] text-base sm:text-lg font-semibold drop-shadow-md">
+            <div className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[color:rgba(var(--warna-rgb-c98e4b),0.7)]" />
+            <span className="text-[color:var(--warna-dfb47b)] text-base sm:text-lg font-semibold drop-shadow-md">
               ꦥꦼꦱꦺꦴꦤꦗꦮꦠꦼꦔꦃ
             </span>
-            <div className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#C98E4B]/70" />
+            <div className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[color:rgba(var(--warna-rgb-c98e4b),0.7)]" />
           </div>
 
-          <h1 className="landing-title font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-[#FCF8F2] leading-[1.05] tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,1)]">
+          <h1 className="landing-title font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-[color:var(--warna-fcf8f2)] leading-[1.05] tracking-tight drop-shadow-[0_4px_20px_rgba(var(--warna-rgb-000000),1)]">
             Pesona
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#F7ECDA] via-[#DFB47B] to-[#C98E4B] pb-2">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[color:var(--warna-f7ecda)] via-[color:var(--warna-dfb47b)] to-[color:var(--warna-c98e4b)] pb-2">
               Jawa Tengah
             </span>
           </h1>
 
           <div className="flex items-center justify-center gap-3 my-5 opacity-90">
-            <div className="w-14 h-px bg-gradient-to-r from-transparent to-[#C98E4B]" />
-            <div className="w-2 h-2 rotate-45 border border-[#DFB47B] bg-[#DFB47B]/30" />
-            <div className="w-14 h-px bg-gradient-to-l from-transparent to-[#C98E4B]" />
+            <div className="w-14 h-px bg-gradient-to-r from-transparent to-[color:var(--warna-c98e4b)]" />
+            <div className="w-2 h-2 rotate-45 border border-[color:var(--warna-dfb47b)] bg-[color:rgba(var(--warna-rgb-dfb47b),0.3)]" />
+            <div className="w-14 h-px bg-gradient-to-l from-transparent to-[color:var(--warna-c98e4b)]" />
           </div>
 
-          <p className="text-[#EED6B3] text-sm sm:text-base leading-relaxed max-w-md mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,1)]">
+          <p className="text-[color:var(--warna-eed6b3)] text-sm sm:text-base leading-relaxed max-w-md mb-8 drop-shadow-[0_2px_12px_rgba(var(--warna-rgb-000000),1)]">
             Jelajahi batik, gamelan, kuliner, dan wisata Jawa Tengah dalam satu tempat.
           </p>
 
           <button
             onClick={handleStart}
-            className="group inline-flex items-center justify-center gap-3 px-9 py-3.5 rounded-xl bg-gradient-to-b from-[#F7ECDA] to-[#C98E4B] hover:from-white hover:to-[#DFB47B] text-[#120A06] font-bold text-base shadow-[0_0_30px_rgba(223,180,123,0.35)] hover:shadow-[0_0_50px_rgba(223,180,123,0.7)] border border-[#EED6B3]/50 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFB47B] cursor-pointer"
+            className="group inline-flex items-center justify-center gap-3 px-9 py-3.5 rounded-xl bg-gradient-to-b from-[color:var(--warna-f7ecda)] to-[color:var(--warna-c98e4b)] hover:from-[color:var(--warna-ffffff)] hover:to-[color:var(--warna-dfb47b)] text-[color:var(--warna-120a06)] font-bold text-base shadow-[0_0_30px_rgba(var(--warna-rgb-dfb47b),0.35)] hover:shadow-[0_0_50px_rgba(var(--warna-rgb-dfb47b),0.7)] border border-[color:rgba(var(--warna-rgb-eed6b3),0.5)] transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--warna-dfb47b)] cursor-pointer"
           >
             <Sparkles className="w-5 h-5" />
             <span>Mulai Jelajah</span>
