@@ -26,7 +26,7 @@ export default function App() {
   const [selectedBatikId, setSelectedBatikId] = useState('parang');
   const [quizAnswer, setQuizAnswer] = useState<string | null>(null);
 
-  const { isMuted, setIsMuted, groupVolumes, setGroupVolumes, playBronzeNote, playKenongOrKempul, playGongAgeng, playGenderTone, playGambangTone, playKendhangStroke, playSitiranTone, playSulingTone, playRebabTone } = useGamelanAudio();
+  const { isMuted, setIsMuted, groupVolumes, setGroupVolumes, masterVolume, setMasterVolume, playBronzeNote, playKenongOrKempul, playGongAgeng, playGenderTone, playGambangTone, playKendhangStroke, playSitiranTone, playSulingTone, playRebabTone } = useGamelanAudio();
 
   const [selectedGendingIdx, setSelectedGendingIdx] = useState(0);
   const [manualLaras, setManualLaras] = useState<'pelog' | 'slendro'>('pelog');
@@ -250,55 +250,6 @@ export default function App() {
 
   return (
     <>
-      <style>{`
-        html { scroll-behavior: smooth; }
-        *, *::before, *::after { box-sizing: border-box; }
-        body { margin: 0; overflow-x: hidden; }
-        img { max-width: 100%; }
-        button, a, input, select { -webkit-tap-highlight-color: transparent; }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-thumb { background: rgba(130,80,43,.45); border-radius: 999px; }
-        @keyframes heroBreath { from { transform: scale(1); } to { transform: scale(1.045); } }
-        .hero-backdrop { transform-origin: center; animation: heroBreath 28s ease-in-out infinite alternate; will-change: transform; }
-        .reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity 650ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1); }
-        .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
-        @media (max-width: 639px) {
-          section[id] { scroll-margin-top: 112px; }
-          .life-card { border-radius: 1.25rem; }
-          [class*="rounded-[2rem]"] { border-radius: 1.25rem; }
-          .reveal-on-scroll { transform: translateY(12px); }
-          button, a { touch-action: manipulation; }
-          #batik [aria-hidden="true"] { scroll-snap-align: start; }
-          #batik > div > div:last-child { min-width: 0; }
-        }
-        @media (max-width: 639px) {
-          [id="batik"], [id="gamelan"], [id="kuliner"], [id="wisata"] {
-            padding-top: 3.25rem;
-            padding-bottom: 3.25rem;
-          }
-          [id="batik"] > div:first-child, [id="gamelan"] > div:first-child {
-            margin-bottom: 2.25rem;
-          }
-          [id="kuliner"] article, [id="wisata"] article {
-            max-width: 28rem;
-            width: 100%;
-            margin-inline: auto;
-          }
-          [id="gamelan"] [class*="rounded-3xl"] {
-            border-radius: 1.25rem;
-          }
-        }
-        @media (max-width: 420px) {
-          .mobile-hide-brand-subtitle { display: none; }
-          .mobile-tight-header { padding-left: .75rem; padding-right: .75rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          html { scroll-behavior: auto; }
-          .hero-backdrop { animation: none; }
-          .reveal-on-scroll, .reveal-on-scroll.is-visible { opacity: 1; transform: none; transition: none; }
-        }
-      `}</style>
-
       {showLanding && <LandingScreen onStart={() => setShowLanding(false)} />}
 
       <div className="min-h-screen bg-gradient-to-b from-[#F6ECDC] via-[#F1E3CD] to-[#EBDABF] text-[#24160E] font-sans relative isolate selection:bg-[#82502B] selection:text-white">
@@ -315,7 +266,7 @@ export default function App() {
           <BatikBorderStrip />
 
           <GamelanSection 
-            selectedGendingIdx={selectedGendingIdx} handleSelectGending={handleSelectGending} activeGending={activeGending} isPlaying={isPlaying} setIsPlaying={setIsPlaying} currentStepIdx={currentStepIdx} bpm={bpm} setBpm={setBpm} ensembleAccompaniment={ensembleAccompaniment} setEnsembleAccompaniment={setEnsembleAccompaniment} manualLaras={manualLaras} setManualLaras={setManualLaras} groupVolumes={groupVolumes} setGroupVolumes={setGroupVolumes} instrumentFilter={instrumentFilter} setInstrumentFilter={setInstrumentFilter} selectedInstrument={selectedInstrument} setSelectedInstrumentId={setSelectedInstrumentId} activeInstrumentPads={activeInstrumentPads} activePadKey={activePadKey} triggerInstrumentPad={triggerInstrumentPad} triggerManualPercussion={triggerManualPercussion} activePercussion={activePercussion} activeKendhangStroke={activeKendhangStroke}
+            selectedGendingIdx={selectedGendingIdx} handleSelectGending={handleSelectGending} activeGending={activeGending} isPlaying={isPlaying} setIsPlaying={setIsPlaying} currentStepIdx={currentStepIdx} bpm={bpm} setBpm={setBpm} ensembleAccompaniment={ensembleAccompaniment} setEnsembleAccompaniment={setEnsembleAccompaniment} manualLaras={manualLaras} setManualLaras={setManualLaras} groupVolumes={groupVolumes} setGroupVolumes={setGroupVolumes} masterVolume={masterVolume} setMasterVolume={setMasterVolume} instrumentFilter={instrumentFilter} setInstrumentFilter={setInstrumentFilter} selectedInstrument={selectedInstrument} setSelectedInstrumentId={setSelectedInstrumentId} activeInstrumentPads={activeInstrumentPads} activePadKey={activePadKey} triggerInstrumentPad={triggerInstrumentPad} triggerManualPercussion={triggerManualPercussion} activePercussion={activePercussion} activeKendhangStroke={activeKendhangStroke}
           />
           <BatikBorderStrip />
 

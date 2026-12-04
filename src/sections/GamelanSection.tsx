@@ -4,7 +4,7 @@ import { GENDING_LIST, PELOG_SCALE, SLENDRO_SCALE, TRADITIONAL_INSTRUMENTS } fro
 import { SaronVisual, BonangVisual, KenongKempulVisual, GongAgengVisual, GenderVisual, GambangVisual, KendhangVisual, SitiranVisual, SulingVisual, RebabVisual } from '../components/InstrumentVisuals';
 
 export default function GamelanSection(props: any) {
-  const { selectedGendingIdx, handleSelectGending, activeGending, isPlaying, setIsPlaying, currentStepIdx, bpm, setBpm, ensembleAccompaniment, setEnsembleAccompaniment, manualLaras, setManualLaras, groupVolumes, setGroupVolumes, instrumentFilter, setInstrumentFilter, selectedInstrument, setSelectedInstrumentId, activeInstrumentPads, activePadKey, triggerInstrumentPad, triggerManualPercussion, activePercussion, activeKendhangStroke } = props;
+  const { selectedGendingIdx, handleSelectGending, activeGending, isPlaying, setIsPlaying, currentStepIdx, bpm, setBpm, ensembleAccompaniment, setEnsembleAccompaniment, manualLaras, setManualLaras, groupVolumes, setGroupVolumes, masterVolume, setMasterVolume, instrumentFilter, setInstrumentFilter, selectedInstrument, setSelectedInstrumentId, activeInstrumentPads, activePadKey, triggerInstrumentPad, triggerManualPercussion, activePercussion, activeKendhangStroke } = props;
 
   const filteredInstruments = TRADITIONAL_INSTRUMENTS.filter((inst: any) => instrumentFilter === 'Semua' || inst.group === instrumentFilter);
 
@@ -96,11 +96,21 @@ export default function GamelanSection(props: any) {
 
             <div className="mt-5 pt-4 border-t border-[#3B2314] space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#DFB47B]">Volume</span>
+                <span className="text-xs font-bold text-[#DFB47B]">Pengaturan Suara</span>
                 <button onClick={() => setEnsembleAccompaniment(!ensembleAccompaniment)} className={`px-3 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${ensembleAccompaniment ? 'bg-emerald-900/70 border-emerald-400/60 text-emerald-200' : 'bg-[#24160E] border-[#5C371E] text-[#EED6B3]/70'}`}>
                   {ensembleAccompaniment ? 'Ansambel lengkap' : 'Balungan saja'}
                 </button>
               </div>
+              <div className="bg-[#24160E]/80 p-3 rounded-xl border border-[#3B2314]">
+                <div className="flex items-center justify-between gap-3 mb-1">
+                  <label htmlFor="gamelan-master-volume" className="text-xs font-semibold text-[#EED6B3]">Volume utama alat musik</label>
+                  <span className="text-xs font-mono text-[#DFB47B]">{Math.round(masterVolume * 100)}%</span>
+                </div>
+                {/* Ubah min/max/step untuk mengatur rentang slider volume utama. */}
+                <input id="gamelan-master-volume" type="range" min="0" max="1.5" step="0.05" value={masterVolume} onChange={(e) => setMasterVolume(Number(e.target.value))} aria-label="Volume utama alat musik" className="w-full accent-[#DFB47B] cursor-pointer" />
+                <p className="text-[10px] text-[#EED6B3]/65 mt-1">Mengatur keras-lembut semua alat musik.</p>
+              </div>
+              {/* Slider berikut mengatur volume kelompok perunggu, kendhang/dawai, dan suling/rebab. */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] bg-[#24160E]/80 p-3 rounded-xl border border-[#3B2314]">
                 <div>
                   <div className="flex justify-between text-[#EED6B3] mb-1"><span>Perunggu &amp; Gong</span><span className="font-mono">{Math.round(groupVolumes.bronze * 100)}%</span></div>

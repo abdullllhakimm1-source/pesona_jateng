@@ -1,5 +1,8 @@
+/// <reference types="vite/client" />
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
+import './styles/landing.css';
 
 interface LandingScreenProps {
   onStart: () => void;
@@ -44,51 +47,6 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
     <div
       className={`fixed inset-0 z-[100] overflow-hidden font-sans ${opening ? 'pointer-events-none' : ''}`}
     >
-      <style>{`
-        @media (max-width: 639px) {
-          .landing-title { font-size: clamp(2.6rem, 13vw, 4rem) !important; }
-          .landing-content { padding-left: 1.25rem; padding-right: 1.25rem; }
-        }
-        @keyframes cahayaLedak {
-          0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
-          35%  { opacity: 1; }
-          100% { opacity: 0; transform: translate(-50%, -50%) scale(2.6); }
-        }
-        @keyframes awanMengambang {
-          0%, 100% { transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) rotateY(-6deg); }
-          50% { transform: perspective(900px) translate3d(0, -6px, 16px) rotateX(3deg) rotateY(4deg); }
-        }
-        @keyframes awanGeserKiri {
-          0% { transform: perspective(900px) translate3d(0, -3px, 10px) rotateX(2deg) rotateY(-5deg); opacity: 0.78; }
-          100% { transform: perspective(900px) translate3d(-120vw, -12px, 80px) rotateX(8deg) rotateY(-28deg) rotateZ(-10deg); opacity: 0; }
-        }
-        @keyframes awanGeserKanan {
-          0% { transform: perspective(900px) translate3d(0, -3px, 10px) rotateX(2deg) rotateY(5deg); opacity: 0.78; }
-          100% { transform: perspective(900px) translate3d(120vw, -12px, 80px) rotateX(8deg) rotateY(28deg) rotateZ(10deg); opacity: 0; }
-        }
-        .cahaya-ledak { animation: cahayaLedak ${OPEN_DURATION}ms ease-out 200ms both; }
-        .awan-3d {
-          transform-box: fill-box;
-          transform-origin: center;
-          transform-style: preserve-3d;
-          animation: awanMengambang 8s ease-in-out infinite;
-          filter: drop-shadow(0 10px 12px rgba(0,0,0,0.55));
-        }
-        .awan-3d-kanan { animation-delay: -4s; animation-direction: alternate-reverse; }
-        .awan-3d-kecil { animation-duration: 10s; }
-        .awan-3d.awan-membuka.awan-3d-kiri { animation: awanGeserKiri ${OPEN_DURATION - 300}ms cubic-bezier(0.65, 0, 0.35, 1) both; }
-        .awan-3d.awan-membuka.awan-3d-kanan { animation: awanGeserKanan ${OPEN_DURATION - 300}ms cubic-bezier(0.65, 0, 0.35, 1) both; }
-        @media (prefers-reduced-motion: reduce) {
-          .cahaya-ledak {
-            animation-duration: 1ms; animation-delay: 0ms;
-          }
-          .awan-3d { animation: none; }
-          .awan-3d.awan-membuka.awan-3d-kiri, .awan-3d.awan-membuka.awan-3d-kanan {
-            animation-duration: 1ms; animation-delay: 0ms;
-          }
-        }
-      `}</style>
-
       {/* Latar menu memudar saat situs utama muncul. */}
       <div
         className="absolute inset-0 bg-[#050201] bg-cover bg-center transition-opacity ease-in"

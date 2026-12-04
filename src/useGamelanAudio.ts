@@ -2,13 +2,17 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 
 export function useGamelanAudio() {
   const [isMuted, setIsMuted] = useState(false);
+  // Default volume tiap kelompok alat (0.8 = 80%); ubah angka ini untuk nilai awal baru.
   const [groupVolumes, setGroupVolumes] = useState({
     bronze: 0.8,
     percussionStrings: 0.8,
     windMelodic: 0.8,
   });
+  // Volume utama semua alat; 1 = 100%. Batas slider ada di GamelanSection.tsx.
+  const [masterVolume, setMasterVolume] = useState(1);
 
   const ctxRef = useRef<AudioContext | null>(null);
+  const outputGain = useRef<GainNode | null>(null);
   // Menyimpan referensi gain node untuk masing-masing grup volume
   const masterGains = useRef<Record<string, GainNode | null>>({
     bronze: null,
@@ -31,33 +35,34 @@ export function useGamelanAudio() {
   useEffect(() => {
     const ctx = getCtx();
     
-    // Setup Master Gain per grup agar volume bisa diatur terpisah
+    if (!outputGain.current) {
+      outputGain.current = ctx.createGain();
+      outputGain.current.connect(ctx.destination);
+    }
+
+    // Setup gain per grup agar volume bisa diatur terpisah
     if (!masterGains.current.bronze) {
       masterGains.current.bronze = ctx.createGain();
-      masterGains.current.bronze.connect(ctx.destination);
+      masterGains.current.bronze.connect(outputGain.current);
     }
     if (!masterGains.current.percussionStrings) {
       masterGains.current.percussionStrings = ctx.createGain();
-      masterGains.current.percussionStrings.connect(ctx.destination);
+      masterGains.current.percussionStrings.connect(outputGain.current);
     }
     if (!masterGains.current.windMelodic) {
       masterGains.current.windMelodic = ctx.createGain();
-      masterGains.current.windMelodic.connect(ctx.destination);
+      masterGains.current.windMelodic.connect(outputGain.current);
     }
   }, [getCtx]);
 
-  // Update volume setiap kali state groupVolumes berubah
+  // Update volume utama dan tiap grup saat pengaturan berubah
   useEffect(() => {
-    if (!isMuted) {
-      if (masterGains.current.bronze) masterGains.current.bronze.gain.setTargetAtTime(groupVolumes.bronze, ctxRef.current?.currentTime || 0, 0.05);
-      if (masterGains.current.percussionStrings) masterGains.current.percussionStrings.gain.setTargetAtTime(groupVolumes.percussionStrings, ctxRef.current?.currentTime || 0, 0.05);
-      if (masterGains.current.windMelodic) masterGains.current.windMelodic.gain.setTargetAtTime(groupVolumes.windMelodic, ctxRef.current?.currentTime || 0, 0.05);
-    } else {
-      if (masterGains.current.bronze) masterGains.current.bronze.gain.setTargetAtTime(0, ctxRef.current?.currentTime || 0, 0.05);
-      if (masterGains.current.percussionStrings) masterGains.current.percussionStrings.gain.setTargetAtTime(0, ctxRef.current?.currentTime || 0, 0.05);
-      if (masterGains.current.windMelodic) masterGains.current.windMelodic.gain.setTargetAtTime(0, ctxRef.current?.currentTime || 0, 0.05);
-    }
-  }, [groupVolumes, isMuted]);
+    const now = ctxRef.current?.currentTime || 0;
+    outputGain.current?.gain.setTargetAtTime(isMuted ? 0 : masterVolume, now, 0.05);
+    if (masterGains.current.bronze) masterGains.current.bronze.gain.setTargetAtTime(groupVolumes.bronze, now, 0.05);
+    if (masterGains.current.percussionStrings) masterGains.current.percussionStrings.gain.setTargetAtTime(groupVolumes.percussionStrings, now, 0.05);
+    if (masterGains.current.windMelodic) masterGains.current.windMelodic.gain.setTargetAtTime(groupVolumes.windMelodic, now, 0.05);
+  }, [groupVolumes, isMuted, masterVolume]);
 
   // Helper untuk memutar nada Perunggu (Saron, Bonang, dll)
   const playBronzeNote = useCallback((freq: number, type: 'saron' | 'bonang' = 'saron') => {
@@ -308,7 +313,7 @@ export function useGamelanAudio() {
 
   return {
     isMuted, setIsMuted,
-    groupVolumes, setGroupVolumes,
+    groupVolumes, setGroupVolumes, masterVolume, setMasterVolume,
     playBronzeNote, playKenongOrKempul, playGongAgeng,
     playGenderTone, playGambangTone, playKendhangStroke,
     playSitiranTone, playSulingTone, playRebabTone,
