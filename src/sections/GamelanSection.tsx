@@ -33,15 +33,15 @@ export default function GamelanSection(props: any) {
       </div>
 
       <div className="bg-[#1E110A] rounded-3xl border border-[#C98E4B]/60 shadow-2xl overflow-hidden text-[#FCF8F2] relative">
-        <div className="relative p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="relative p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           
-          <div className="lg:col-span-5 bg-[#170E09]/90 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-[#C98E4B]/40 shadow-inner">
-            <div className="flex items-start justify-between gap-3 mb-4">
-              <div>
+          <div className="lg:col-span-5 bg-[#170E09]/90 backdrop-blur-md rounded-2xl p-3.5 sm:p-6 border border-[#C98E4B]/40 shadow-inner">
+            <div className="flex flex-col items-start gap-2.5 mb-4 sm:flex-row sm:justify-between sm:gap-3">
+              <div className="min-w-0">
                 <span className="text-[11px] text-[#DFB47B] font-bold block">{activeGending.javanese}</span>
-                <h3 className="font-serif text-2xl font-bold text-[#FCF8F2] mt-0.5">{activeGending.title}</h3>
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FCF8F2] mt-0.5 break-words">{activeGending.title}</h3>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#7A2021] border border-[#C98E4B]/50 text-[#F7ECDA] text-xs font-bold capitalize">Laras {activeGending.laras}</span>
+              <span className="shrink-0 px-3 py-1 rounded-full bg-[#7A2021] border border-[#C98E4B]/50 text-[#F7ECDA] text-xs font-bold capitalize">Laras {activeGending.laras}</span>
             </div>
             <p className="text-xs sm:text-sm text-[#EED6B3]/85 leading-relaxed mb-5">{activeGending.desc}</p>
 
@@ -156,10 +156,10 @@ export default function GamelanSection(props: any) {
                 })}
               </div>
 
-              <div className="bg-gradient-to-b from-[#24160E] to-[#170E09] rounded-2xl p-4 sm:p-6 border border-[#C98E4B]/40 space-y-5 mt-4">
+              <div className="bg-gradient-to-b from-[#24160E] to-[#170E09] rounded-2xl p-3.5 sm:p-6 border border-[#C98E4B]/40 space-y-5 mt-4">
                 <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#3B2314] pb-3">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       <h5 className="font-serif text-xl font-bold text-[#DFB47B]">{selectedInstrument.name}</h5>
                       <span className="text-xs text-[#EED6B3]/80">{selectedInstrument.javanese}</span>
                     </div>

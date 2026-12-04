@@ -2,12 +2,12 @@ import React from 'react';
 
 export const SaronVisual = ({ pads, onPlay, activeKey }: { pads: any[], onPlay: (pad: any, idx: number) => void, activeKey: string | null }) => (
   <div className="w-full flex flex-col items-center justify-end pt-4 sm:pt-8 pb-4">
-    <div className="relative flex items-end justify-center gap-1 sm:gap-3 p-2 sm:p-6 bg-gradient-to-t from-[#2A1810] to-[#1A0D06] rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-[#5C371E] shadow-[inset_0_4px_20px_rgba(0,0,0,0.8),0_10px_30px_rgba(0,0,0,0.5)]">
+    <div className="relative flex items-end justify-center gap-0.5 min-[400px]:gap-1 sm:gap-3 p-2 sm:p-6 bg-gradient-to-t from-[#2A1810] to-[#1A0D06] rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-[#5C371E] shadow-[inset_0_4px_20px_rgba(0,0,0,0.8),0_10px_30px_rgba(0,0,0,0.5)]">
       {pads.map((pad: any, idx: number) => {
         const isActive = activeKey === `saron-${idx}`;
         const heights = ['h-40 sm:h-56', 'h-36 sm:h-52', 'h-32 sm:h-48', 'h-28 sm:h-44', 'h-24 sm:h-40', 'h-20 sm:h-36', 'h-16 sm:h-32'];
         return (
-          <button key={idx} onClick={() => onPlay(pad, idx)} className={`group relative w-10 sm:w-16 ${heights[idx % heights.length]} rounded-t-lg rounded-b-xl transition-all duration-100 flex flex-col items-center justify-between py-2 sm:py-3 border-2 ${isActive ? 'bg-gradient-to-b from-[#FFF3D6] via-[#DFB47B] to-[#A86D38] border-white shadow-[0_0_20px_rgba(223,180,123,0.8)] scale-105 translate-y-1' : 'bg-gradient-to-b from-[#DFB47B] via-[#C98E4B] to-[#82502B] border-[#EED6B3]/80 shadow-xl hover:brightness-110 active:scale-95 cursor-pointer'}`}>
+          <button key={idx} onClick={() => onPlay(pad, idx)} className={`group relative w-7 min-[400px]:w-8 sm:w-16 ${heights[idx % heights.length]} rounded-t-lg rounded-b-xl transition-all duration-100 flex flex-col items-center justify-between py-2 sm:py-3 border-2 ${isActive ? 'bg-gradient-to-b from-[#FFF3D6] via-[#DFB47B] to-[#A86D38] border-white shadow-[0_0_20px_rgba(223,180,123,0.8)] scale-105 translate-y-1' : 'bg-gradient-to-b from-[#DFB47B] via-[#C98E4B] to-[#82502B] border-[#EED6B3]/80 shadow-xl hover:brightness-110 active:scale-95 cursor-pointer'}`}>
             <div className="w-2 h-2 rounded-full bg-[#170E09]/60 shadow-inner" />
             <span className="text-[#170E09] font-black text-lg sm:text-2xl font-serif">{pad.label.split(' ')[0]}</span>
             <div className="w-2 h-2 rounded-full bg-[#170E09]/60 shadow-inner" />
@@ -72,11 +72,11 @@ export const GongAgengVisual = ({ pads, onPlay, activeKey }: { pads: any[], onPl
 
 export const GenderVisual = ({ pads, onPlay, activeKey }: { pads: any[], onPlay: (pad: any, idx: number) => void, activeKey: string | null }) => (
   <div className="w-full flex flex-col items-center justify-end pt-8 pb-4">
-    <div className="relative flex items-end justify-center gap-2 sm:gap-3 p-4 sm:p-6 bg-gradient-to-t from-[#2A1810] to-[#1A0D06] rounded-3xl border-4 border-[#5C371E] shadow-[inset_0_4px_20px_rgba(0,0,0,0.8)]">
+    <div className="relative flex items-end justify-center gap-1 sm:gap-3 p-2 sm:p-6 bg-gradient-to-t from-[#2A1810] to-[#1A0D06] rounded-3xl border-4 border-[#5C371E] shadow-[inset_0_4px_20px_rgba(0,0,0,0.8)]">
       {pads.map((pad: any, idx: number) => {
         const isActive = activeKey === `gender-${idx}`;
         return (
-          <button key={idx} onClick={() => onPlay(pad, idx)} className={`group relative w-10 sm:w-14 h-32 sm:h-40 rounded-xl flex flex-col items-center justify-between py-2 border-2 transition-all duration-100 ${isActive ? 'bg-gradient-to-b from-[#FFF3D6] via-[#DFB47B] to-[#A86D38] border-white shadow-[0_0_20px_rgba(223,180,123,0.8)] translate-y-1' : 'bg-gradient-to-b from-[#DFB47B] to-[#82502B] border-[#EED6B3]/60 shadow-lg hover:brightness-110 active:scale-95 cursor-pointer'}`}>
+          <button key={idx} onClick={() => onPlay(pad, idx)} className={`group relative w-7 min-[400px]:w-8 sm:w-14 h-32 sm:h-40 rounded-xl flex flex-col items-center justify-between py-2 border-2 transition-all duration-100 ${isActive ? 'bg-gradient-to-b from-[#FFF3D6] via-[#DFB47B] to-[#A86D38] border-white shadow-[0_0_20px_rgba(223,180,123,0.8)] translate-y-1' : 'bg-gradient-to-b from-[#DFB47B] to-[#82502B] border-[#EED6B3]/60 shadow-lg hover:brightness-110 active:scale-95 cursor-pointer'}`}>
             <div className="w-1.5 h-1.5 rounded-full bg-[#170E09]/60" />
             <span className="text-[#170E09] font-black text-sm sm:text-lg font-serif">{pad.label.split(' ')[0]}</span>
             <div className="w-1.5 h-1.5 rounded-full bg-[#170E09]/60" />
